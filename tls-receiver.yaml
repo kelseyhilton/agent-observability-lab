@@ -1,0 +1,18 @@
+# Merged with the image's bundled collector configuration by --otelcol-config.
+# Retain the original OTLP receiver, Prometheus self-scrape and all built-in exporters.
+receivers:
+  otlp/tls:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4319
+        tls:
+          cert_file: /certs/server.crt
+          key_file: /certs/server.key
+service:
+  pipelines:
+    traces:
+      receivers: [otlp, otlp/tls]
+    metrics:
+      receivers: [otlp, prometheus/collector, otlp/tls]
+    logs:
+      receivers: [otlp, otlp/tls]
